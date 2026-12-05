@@ -11,11 +11,11 @@ The app's catalog (`still/src/main/assets/ambient/catalog.json`) plans every rec
 
 | Sound (id) | Recordings (file → name in the app; **default** plays first) | Picture |
 |---|---|---|
-| Rain (`rain`) | **`rain-distant-thunder-default-garybran.ogg` Distant thunder (storm)** · `rain-soft.ogg` Soft · `rain-rooftop-simonspiers.ogg` On the rooftop | `rain.jpg` (Colin Lloyd (Unsplash)) |
+| Rain (`rain`) | **`rain-distant-thunder-default-garybran.ogg` Distant thunder (storm)** · `rain-soft.ogg` Soft · `rain-rooftop-simonspiers.ogg` On the rooftop | `rain.jpg` (the owner's, made with ChatGPT) |
 | Ocean (`waves`) | **`ocean-beach-default.ogg` Beach** · `ocean-ship-seagulls.ogg` Ship and seagulls · `ocean-waves.ogg` Waves | `waves.jpg` (Mark Kassinos (Unsplash)) |
 | Night (`night`) | **`night-crickets-default.ogg` Crickets** · `night-crickets.ogg` Back porch · `night-city.ogg` City | `night.jpg` (Unsplash) |
-| Forest (`forest`) | **`forest-birds-default.ogg` Nightingale** · `forest-birds.ogg` Spring birds · `forest-rain.ogg` Rain · `forest-river.ogg` River · `forest-stream.ogg` Stream | `forest.jpg` (Andrew A (Unsplash)) |
-| Fireplace (`fireplace`) | **`fireplace-lit-default.ogg` Lit fireplace** · `fireplace-crackling.ogg` Crackling · `fireplace-bonfire.ogg` Bonfire · `fireplace-rain.ogg` Rain outside | `fireplace.jpg` (Karel Mistrik (Unsplash)) |
+| Forest (`forest`) | **`forest-birds-default.ogg` Nightingale** · `forest-birds.ogg` Spring birds · `forest-rain.ogg` Rain · `forest-river.ogg` River · `forest-stream.ogg` Stream | `forest.jpg` (the owner's, made with ChatGPT) |
+| Fireplace (`fireplace`) | **`fireplace-lit-default.ogg` Lit fireplace** · `fireplace-crackling.ogg` Crackling · `fireplace-bonfire.ogg` Bonfire · `fireplace-rain.ogg` Rain outside | `fireplace.jpg` (the owner's, made with ChatGPT) |
 | Noise (`noise`) | **`noise-brown-default.ogg` Brown** · `noise-fridge.ogg` Fridge · `noise-old-clock.ogg` Old clock · `noise-street.ogg` Street · `noise-wind.ogg` Wind · `noise-fan.ogg` Fan · `noise-large-fan.ogg` Large fan | `noise.jpg` (Jeremy Bishop (Unsplash)) |
 
 The app downloads a sound's recordings together, plays its default first (the file named `-default`; make-catalog.py marks it), then another at random on next or previous (never the same twice in a row); the open sound (long press) lists them by name. A recording made for a weather says so
@@ -46,10 +46,15 @@ licence, credit and page.
 
 ## The pictures
 
-- **Portrait JPEG, the long side at most 1600 px, quality about 80** (50–280 KB), metadata stripped: `files/<id>.jpg`.
+- **Square or portrait JPEG, the long side at most 1600 px**, metadata stripped: `files/<id>.jpg`. Pictures that
+  come at high quality stay as they are, never re-encoded (the owner, 2026-12-05: no quality loss); only a lossless
+  repack, `jpegtran -copy none -optimize` (decoded pixels identical). Older ones are quality about 80 (50–280 KB).
   Shown behind Now Playing while the sound plays (center-cropped, so in landscape its middle band; the night's stars
-  over Night's), and in the notification and on the lock screen. The photographer goes in the catalog's `imageCredit`.
-  Unsplash's licence is fine (free, commercial use, no credit required); otherwise the same rules as the sounds.
+  over Night's), and in the notification and on the lock screen. Square, because a square keeps more of the picture
+  in landscape than a portrait one and fills the notification's square; in portrait the same middle strip shows
+  either way. The photographer goes in the catalog's `imageCredit`.
+  Unsplash's licence is fine (free, commercial use, no credit required); so are the owner's own pictures made with
+  ChatGPT (OpenAI's terms give the output to the user, commercial use included); otherwise the same rules as the sounds.
 
 ## The sounds so far
 
@@ -88,5 +93,5 @@ checks every download against them, so a changed or broken file is never used), 
 offered), keeps the licences, credits and pages already there, and lists what still needs one, and files no slot names.
 
 Then publish: create the public repository `still-sounds`, commit `files/`, tag it `v1`, and make a GitHub release
-`v1` with the same files attached (the catalog is on `v6` since 2026-10-26: three new fireplace recordings, the old one gone). The catalog lists two mirrors, tried in order: the release, then jsDelivr
+`v1` with the same files attached (the catalog is on `v7` since 2026-12-05: the owner's new Rain, Forest and Fireplace pictures; v6, 2026-10-26: three new fireplace recordings). The catalog lists two mirrors, tried in order: the release, then jsDelivr
 (which serves the tagged files). A new set of files gets a new tag (`v2`) and the catalog's mirrors move to it.
